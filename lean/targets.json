@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213621-0CCC-FermionicHighDegreeEnergyAndFreeEnergySharpness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed number $m\\ge 1$ of fermionic modes per site, are the constants in the high-degree energy and free-energy estimates both uniformly sharp? Given any $c\\in\\mathbb R$ with $c<1$ and any degree cutoff $D_0\\in\\mathbb N$, determine whether there is a system as specified below with $D\\ge D_0$ and a finite inverse temperature $\\beta>0$ satisfying\n$$\n\\Delta_E(H)=\\sqrt{\\frac{2m}{D}},\n\\qquad\n\\Delta_F(H,\\beta)>c\\sqrt{\\frac{2m}{D}}.\n$$",
+          "title": "Sharpness of the fermionic high-degree energy and free-energy bounds",
+          "value": "This asks for the best uniform leading factor for the product approximation of ground-state energy and for the free-energy cost of replacing the Gibbs state by the product of its site marginals. The energy gap is required to attain the bound and the free-energy gap to exceed any smaller factor at a positive inverse temperature that may depend on the system."
+        },
+        "zh": {
+          "statement": "固定每个格点的费米子模式数 $m\\ge 1$。当图的度数可以任意大时，能量与自由能估计中的常数是否均为最优？给定任意满足 $c<1$ 的实数 $c$ 和任意度数下界 $D_0\\in\\mathbb N$，问是否存在如下所述的系统，其度数满足 $D\\ge D_0$，并存在有限的逆温度 $\\beta>0$，使得\n$$\n\\Delta_E(H)=\\sqrt{\\frac{2m}{D}},\n\\qquad\n\\Delta_F(H,\\beta)>c\\sqrt{\\frac{2m}{D}}.\n$$",
+          "title": "高顶点度下费米子能量与自由能估计的最优常数",
+          "value": "本题确定基态能量乘积逼近界与吉布斯态替换为单格点边缘态之乘积时的自由能界中，统一前导系数的最优值。题面要求能量差取到上界，自由能差在可依赖于系统的正逆温度下超过任意较小系数所给的界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amir-Reza Negari",
+          "Farzin Salek",
+          "Zoltán Zimborás",
+          "Aram Harrow",
+          "Patrick Hayden",
+          "Jens Eisert"
+        ],
+        "locator": "Section VI (Conclusion), p. 26, on Theorem III.1, equation (44), p. 8, and Theorem III.5, equation (79), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Negari, Salek, Zimborás, Harrow, Hayden, and Eisert posed the question and proved the two upper bounds. Trureturing issue #15127 records the quantified uniform formulation. The repository declaration GaussianHighDegreeSharpness.result proves that formulation.",
+        "revision": "df30989c6eafadc26c553f5e87dc7341db5f33d4",
+        "sha256": "8d166a58f68baf02437a0bc724e10f449696501da99ae72417490b4832134381"
+      },
+      "state": "preparing",
+      "target_digest": "6949b4421fb3adc72e3bf1257b7e7fe354681498c1da9d49b5a951beac4235e5"
+    }
+  }
 }
