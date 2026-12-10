@@ -24,6 +24,30 @@
           "value": "本题确定基态能量乘积逼近界与吉布斯态替换为单格点边缘态之乘积时的自由能界中，统一前导系数的最优值。题面要求能量差取到上界，自由能差在可依赖于系统的正逆温度下超过任意较小系数所给的界。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness degree stays positive for a cutoff of zero. One mode per site and zero or negative thresholds are included. A finite positive real inverse temperature is selected after the system.",
+        "correspondence": {
+          "conclusion": "The product energy minus ground energy reaches the square root of twice the mode count divided by degree. The free energy of the Gibbs marginal product minus the Gibbs free energy strictly exceeds the chosen coefficient times that square root.",
+          "correspondence": "The paper supplies the uniform upper bounds. The frozen proposition supplies matching lower witnesses for each mode count and degree cutoff, giving an affirmative answer to the question of uniform optimality for both constants.",
+          "definitions": "The target uses an occupation basis for the finite Fock space and Jordan–Wigner operators for the Majoranas. It retains normalized quadratic edge interactions, the physical product and global state classes, and the product of actual Gibbs one-site marginals.",
+          "hypotheses": "Fix a positive natural mode count, any real coefficient below one and any natural cutoff. The witness has a nonempty finite simple regular graph of positive degree and real intersite couplings of operator norm at most one. Its inverse temperature is a positive real.",
+          "reviewer": "site-review-Zq2uQB4459FWqwkxnQP3QgSphdzjWcwtS_5HPgEDW1c",
+          "scope": "The original wording asks about optimal constants. The recorded witness formulation strengthens how optimality is established by requiring exact energy attainment on the same graph that yields the strict free-energy lower bound.",
+          "source_statement": "Section VI, Discussion and Outlook, printed page 26 of arXiv:2610.01860v1, asks whether the constants in the high-degree energy and free-energy estimates are optimal. The estimates are Theorem III.1, equation (44), and Theorem III.5, equation (79)."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, matrix operations, real traces and continuous functional calculus. The original paper supplies the upper bounds and the fixed Trureturing declaration supplies the witnesses.",
+        "domains": "Modes, site count and degree are natural numbers. The operator and density matrices are complex on a finite Fock space. The coupling matrices, energies, threshold and inverse temperature are real.",
+        "evidence": {
+          "audit_sha256": "f630eb0771933622cf2b324db1e41842aff90f0a0d744045562f1178e659d54b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e29373ae360d57720758fff4b6e748087111140f1f347d67fc87549a6978950f"
+        },
+        "nonvacuity": "The fixed result constructs finite products of complete graphs with power-of-two orders. Their degrees are unbounded for each positive mode count. The entropy estimate provides a finite positive inverse temperature for every permitted coefficient.",
+        "preparer": "site-publication-df30989c6eafadc26c553f5e87dc7341db5f33d4",
+        "reviewer": "site-review-Zq2uQB4459FWqwkxnQP3QgSphdzjWcwtS_5HPgEDW1c",
+        "source_sha256": "8d166a58f68baf02437a0bc724e10f449696501da99ae72417490b4832134381",
+        "target_digest": "6949b4421fb3adc72e3bf1257b7e7fe354681498c1da9d49b5a951beac4235e5"
+      },
       "source": {
         "authors": [
           "Amir-Reza Negari",
@@ -39,7 +63,7 @@
         "revision": "df30989c6eafadc26c553f5e87dc7341db5f33d4",
         "sha256": "8d166a58f68baf02437a0bc724e10f449696501da99ae72417490b4832134381"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6949b4421fb3adc72e3bf1257b7e7fe354681498c1da9d49b5a951beac4235e5"
     }
   }
