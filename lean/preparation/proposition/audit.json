@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero cutoff permits any positive witness degree. The mode count includes one, and the threshold includes negative values, zero and values below one.",
+      "clause": "uniform-witness-quantifiers",
+      "conclusion": "The conjunction requires exact energy attainment and a finite positive inverse temperature giving a strict free-energy lower bound on the same system.",
+      "definitions": "The same averaged Hamiltonian appears in both gaps. The degree is the common graph degree, and the mode count refers to fermionic modes per site.",
+      "dependencies": "The two paper upper bounds establish the benchmark. The fixed repository result supplies the corresponding lower witnesses.",
+      "hypotheses": "Both vertex count and degree are positive. The witness degree is at least the chosen cutoff and the couplings are admissible on every edge.",
+      "nonvacuity": "The registered result constructs a finite regular graph beyond any natural cutoff and then chooses a positive real inverse temperature.",
+      "quantifiers": "Each positive natural mode count precedes all real factors below one and all natural degree cutoffs. The graph and its couplings are selected before the inverse temperature.",
+      "scope_and_credit": "The six paper authors posed the question at printed page 26. The common-witness quantifiers are recorded in issue 15127 and Blueprint Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty regular graph of positive degree has an edge. Reversing an edge orientation replaces its coupling by the negative transpose.",
+      "clause": "quadratic-edges",
+      "conclusion": "The Hamiltonian sums over each graph edge once and divides by their count, giving the edge average of equation (39).",
+      "definitions": "Two Majoranas per mode are indexed by a mode and a Boolean. The edge term pairs the two site columns using the real coupling and the imaginary unit.",
+      "dependencies": "Section II gives Fock and Majorana conventions. Equations (39) through (41) fix the graph normalization and edge terms.",
+      "hypotheses": "The graph is finite, simple and regular of positive degree. Each edge norm is at most one, and real intersite quadratic terms are self-adjoint and even.",
+      "nonvacuity": "The fixed proof supplies admissible normalized interactions on nonempty coordinate graphs of the required degrees.",
+      "quantifiers": "Real couplings are assigned edge by edge. The norm, self-adjointness and parity conditions are checked on every edge.",
+      "scope_and_credit": "The source model is the intersite quadratic Hamiltonian of Negari and coauthors, realized in the target using the occupation basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parity sectors and singular densities are permitted. A scalar sign change in the displayed parity convention preserves the commutation conditions.",
+      "clause": "physical-state-domains",
+      "conclusion": "A product of local parity-preserving densities is a convex combination of pure parity products. Affinity of the energy gives the same product infimum.",
+      "definitions": "The density subtype contains positive semidefinite matrices of trace one. Site products use the occupation-basis tensor product and parity is number parity.",
+      "dependencies": "Equations (8) and (9) give physical parity. The proof around equations (69) through (71) uses the affinity reduction to pure parity factors.",
+      "hypotheses": "Global and local parity commutation express the source superselection rule. Each local parity-preserving density has a spectral decomposition into pure parity eigenstates.",
+      "nonvacuity": "The normalized identity is globally physical. The product of normalized one-site identities belongs to the physical product class.",
+      "quantifiers": "Each global density commuting with total parity is physical. Each factor of a product must commute with its own site parity.",
+      "scope_and_credit": "The paper uses physical density operators for the variational domains and identifies Gaussianity for the particular Gibbs state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degree and mode count give a positive radical, with division taken in the real numbers.",
+      "clause": "energy-attainment",
+      "conclusion": "The product infimum minus the physical ground energy is the gap. The witness requires this difference to equal the upper bound.",
+      "definitions": "The real part of the trace of the Hamiltonian times the density gives the expected energy. The trace is real for the self-adjoint Hamiltonian and density.",
+      "dependencies": "Equations (42) through (44) supply the variational ground energy, the product comparison and the bound. Target lines 162 through 174 implement their difference.",
+      "hypotheses": "In finite dimension both domains are compact and nonempty, and the energy is continuous. Their minima agree with the displayed infima.",
+      "nonvacuity": "The fixed result supplies a physical ground density with energy minus the bound and proves zero energy for every physical product density of the witness.",
+      "quantifiers": "The first infimum ranges over all physical product densities and the second over all physical densities on the same finite Fock space.",
+      "scope_and_credit": "Theorem III.1 gives the paper authors’ upper bound. The later Trureturing proof supplies exact attainment for an unbounded witness family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The temperature is finite and positive. For the even Gibbs state the occupation-basis marginal gives the restriction to the fermionic site algebra.",
+      "clause": "gibbs-marginal-product",
+      "conclusion": "The comparison product is uniquely determined by the Gibbs state of the same averaged Hamiltonian and inverse temperature.",
+      "definitions": "The Gibbs state normalizes the negative scaled Hamiltonian exponential by its trace. The comparison state tensors the partial traces that retain one site each.",
+      "dependencies": "Equations (77) and (78) specify the Gibbs state and its marginal product. Target lines 92 through 130 implement the one-site partial trace.",
+      "hypotheses": "The averaged Hamiltonian is self-adjoint. Its exponential is positive definite and has strictly positive trace on the nonempty occupation basis.",
+      "nonvacuity": "The normalized exponential is a density. Partial trace and tensor product preserve positive semidefiniteness and trace one in these finite spaces.",
+      "quantifiers": "At the selected positive real inverse temperature the Gibbs state is formed first, and one marginal is computed for each site.",
+      "scope_and_credit": "The authors fix the comparison product in Theorem III.5. The repository result uses that same prescribed product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue contributes zero by continuous extension of the scalar entropy. The finite-temperature Gibbs state has positive spectrum.",
+      "clause": "free-energy-functional",
+      "conclusion": "The target subtracts the original Gibbs free energy from the free energy of the Gibbs marginal product.",
+      "definitions": "Entropy is minus the real trace of density times its matrix logarithm. Free energy is expected energy minus entropy divided by inverse temperature.",
+      "dependencies": "Equations (75) and (76) give the free-energy functional and entropy. Target lines 178 through 182 fix the subtraction order.",
+      "hypotheses": "Positive semidefiniteness and trace one constrain the density. Positive inverse temperature makes the entropy denominator nonzero.",
+      "nonvacuity": "Both inputs to the comparison are actual densities. The expected energy and entropy come from finite-dimensional matrix operations.",
+      "quantifiers": "The functional is evaluated at the same Hamiltonian and positive inverse temperature for both comparison states.",
+      "scope_and_credit": "The paper scales inverse temperature against the intensive edge-averaged Hamiltonian, which is also the Hamiltonian used in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can approach one from below. The existential inverse temperature may depend on the coefficient and on the chosen system.",
+      "clause": "strict-finite-temperature-sharpness",
+      "conclusion": "The free-energy gap strictly exceeds the selected multiple. The matching upper bound gives the best uniform coefficient.",
+      "definitions": "The comparison threshold multiplies the same real square root as the energy equality. The gap compares the actual Gibbs state and the product of its marginals.",
+      "dependencies": "Equation (79) gives the upper estimate. The fixed GaussianHighDegreeSharpness result gives the lower witnesses at lines 306 through 318.",
+      "hypotheses": "The coefficient is strictly below one, mode count and degree are positive, and the inverse temperature is a finite positive real.",
+      "nonvacuity": "The fixed proof chooses a finite inverse temperature using a finite log-dimension entropy ceiling and the positive difference between one and the threshold.",
+      "quantifiers": "For each coefficient and cutoff, an inverse temperature is chosen for the same Hamiltonian that attains the energy bound.",
+      "scope_and_credit": "Negari and coauthors asked the optimality question. The fixed Trureturing theorem proves both witness clauses for every positive mode count and every cutoff.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e29373ae360d57720758fff4b6e748087111140f1f347d67fc87549a6978950f",
+  "repository": "lean4human/L4H-20261210-213621-0CCC-FermionicHighDegreeEnergyAndFreeEnergySharpness",
+  "reviewer_operation": "site-review-Zq2uQB4459FWqwkxnQP3QgSphdzjWcwtS_5HPgEDW1c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question in Section VI, printed page 26, concerns both high-degree constants. I checked the normalized regular graph and quadratic interactions against equations (39) through (41), the physical states and energy comparison against equations (42) through (44) and the proof around equations (69) through (71), and the Gibbs state, its marginals and free energy against equations (75) through (79). The frozen target uses a stronger witness formulation to answer the original uniform optimality question through exact energy attainment and a strict finite-temperature threshold on the same system beyond each degree cutoff. The fixed upstream result covers the entire quantified proposition.",
+  "source_digest": "8d166a58f68baf02437a0bc724e10f449696501da99ae72417490b4832134381",
+  "target_id": "proposition"
+}
