@@ -142,7 +142,7 @@ def wishpool_target_prop : Prop :=
       (H : CStarMatrix ι ι ℂ) (hH : IsSelfAdjoint H) : DensityState ι := by
     have hExp : IsStrictlyPositive (exp H) := by
       let : NormedAlgebra ℚ (CStarMatrix ι ι ℂ) := .restrictScalars ℚ ℂ _
-      exact (isUnit_exp H).isStrictlyPositive hH.exp_nonneg
+      exact (NormedSpace.isUnit_exp H).isStrictlyPositive hH.exp_nonneg
     have hNonneg : 0 ≤ CStarMatrix.ofMatrix.symm (exp H) :=
       map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm hExp.nonneg
     have hPosDef : (CStarMatrix.ofMatrix.symm (exp H)).PosDef :=

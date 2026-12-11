@@ -42,3 +42,22 @@ The portal freezes the statement below and registers the exact [Lean target](../
     F_\beta(\omega)=\operatorname{tr}(H\omega)-\frac{S(\omega)}{\beta},
     $$
     where $Q_i$ is the site at $i$ and $S(\omega)=-\operatorname{tr}(\omega\log\omega)$ is the von Neumann entropy. The inverse temperature is conjugate to the edge-averaged Hamiltonian. The free-energy gap is $\Delta_F(H,\beta)=F_\beta(\sigma_\beta)-F_\beta(\rho_\beta)$.
+
+## Source attribution
+
+Authors: Amir-Reza Negari, Farzin Salek, Zoltán Zimborás, Aram Harrow, Patrick Hayden, Jens Eisert
+
+Location: Section VI (Conclusion), p. 26, on Theorem III.1, equation (44), p. 8, and Theorem III.5, equation (79), p. 12.
+
+Negari, Salek, Zimborás, Harrow, Hayden, and Eisert posed the question and proved the two upper bounds. Trureturing issue #15127 records the quantified uniform formulation. The repository declaration GaussianHighDegreeSharpness.result proves that formulation.
+
+Previous manuscript commit: `df30989c6eafadc26c553f5e87dc7341db5f33d4`
+
+## 中文题面
+
+固定每个格点的费米子模式数 $m\ge 1$。当图的度数可以任意大时，能量与自由能估计中的常数是否均为最优？给定任意满足 $c<1$ 的实数 $c$ 和任意度数下界 $D_0\in\mathbb N$，问是否存在如下所述的系统，其度数满足 $D\ge D_0$，并存在有限的逆温度 $\beta>0$，使得
+$$
+\Delta_E(H)=\sqrt{\frac{2m}{D}},
+\qquad
+\Delta_F(H,\beta)>c\sqrt{\frac{2m}{D}}.
+$$
