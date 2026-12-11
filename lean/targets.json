@@ -36,11 +36,11 @@
         "locator": "Section VI (Conclusion), p. 26, on Theorem III.1, equation (44), p. 8, and Theorem III.5, equation (79), p. 12.",
         "path": "README.md",
         "prior_credit": "Negari, Salek, Zimborás, Harrow, Hayden, and Eisert posed the question and proved the two upper bounds. Trureturing issue #15127 records the quantified uniform formulation. The repository declaration GaussianHighDegreeSharpness.result proves that formulation.",
-        "revision": "df30989c6eafadc26c553f5e87dc7341db5f33d4",
-        "sha256": "8d166a58f68baf02437a0bc724e10f449696501da99ae72417490b4832134381"
+        "revision": "f92d140f95f5e70b9d5287f7778d44fb8c3598f2",
+        "sha256": "6408e47369a155c4d923ae1c28d51b8050e0ece47a84ae92b0ae37f5e273449c"
       },
       "state": "preparing",
-      "target_digest": "6949b4421fb3adc72e3bf1257b7e7fe354681498c1da9d49b5a951beac4235e5"
+      "target_digest": "05c28b19c504d5891fba275418f482f6361e0b43759126382634ad487845891c"
     }
   }
 }
