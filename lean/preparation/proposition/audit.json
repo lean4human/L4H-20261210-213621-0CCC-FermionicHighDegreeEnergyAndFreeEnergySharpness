@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One mode and cutoff zero are included. Degree zero is excluded. Negative and zero comparison factors are included, and the factor one is excluded by the strict hypothesis. The inverse temperature is a finite positive real.",
+      "clause": "uniform-sharpness",
+      "conclusion": "On one and the same averaged Hamiltonian, the energy gap equals the scale and the free-energy gap at the chosen inverse temperature strictly exceeds the comparison factor times that scale.",
+      "definitions": "The comparison scale is the real square root of twice the per-site mode count divided by degree. Lean coerces the natural numerator and denominator to reals for division.",
+      "dependencies": "The final quantifier block uses the locally defined averagedHamiltonian, admissibleEdges, energyGap and freeGap. All of these are expressed in the frozen Target with Mathlib as its only import.",
+      "hypotheses": "The witness graph is finite, simple and regular, has a nonempty vertex set and positive degree, and meets the cutoff. All its couplings satisfy the stated admissibility conditions.",
+      "nonvacuity": "A finite regular simple graph with admissible couplings can be chosen in the unbounded degree family documented upstream. Its energy equality and strict free-energy inequality both hold on that family.",
+      "quantifiers": "The target first takes any positive natural mode count, any real factor strictly below one and any natural degree cutoff. The graph, coupling, self-adjointness witness and positive real inverse temperature are then chosen for those inputs.",
+      "scope_and_credit": "The six authors of the cited preprint ask the optimality question in the first outlook paragraph on page 26. Trureturing issue 15127 records the specific uniform, simultaneous formulation and the fixed Trureturing result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degree and a nonempty vertex type guarantee at least one edge. Reversing an edge orientation can be absorbed by negating and transposing its real coefficient matrix.",
+      "clause": "graph-and-quadratic-edge-average",
+      "conclusion": "The resulting Hamiltonian is the intensive edge average in equation 39 of the source. Self-adjointness follows from anticommutation at distinct sites and the product of two Majoranas commutes with total parity.",
+      "definitions": "The target pairs a local mode index with a Boolean Majorana label, embeds each site into the total occupation basis, and forms the imaginary unit times the bilinear Majorana sum. It divides the sum over edges by the edge count.",
+      "dependencies": "The occupation-basis Jordan–Wigner carrier supplies the Majoranas and their two choices per mode. Mathlib CStarMatrix supplies the operator norm and the finite SimpleGraph supplies the edge set and edge count.",
+      "hypotheses": "The graph uses a finite vertex type, has no loops or parallel edges, and is regular of positive degree. Each coefficient matrix is real and each edge operator has operator norm at most one.",
+      "nonvacuity": "The permitted domain includes positive-degree graphs and real coupling matrices, including zero matrices. The separate gap obligations enforce the sharpness witness beyond mere admissibility.",
+      "quantifiers": "Every undirected edge of the witness graph has one real coupling matrix with two Majorana indices at each end for every local mode. The norm and structural conditions apply separately to every edge.",
+      "scope_and_credit": "The graph, norm and oriented quadratic interaction are from Negari and coauthors, equations 39 through 41. The sharpness target uses the purely intersite interactions in the hypotheses of their two theorems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parity sectors are allowed as are their probabilistic mixtures. The sign choice in the source Majorana-product expression for parity differs only by a scalar sign at odd mode count, which leaves every commutation condition invariant.",
+      "clause": "global-and-local-parity",
+      "conclusion": "Both physical domains use the source superselection rule. Every local parity-preserving density is a mixture of pure parity eigenstates, so the affine energy has the same product infimum on either domain.",
+      "definitions": "DensityState comprises positive semidefinite, trace-one matrices. Number parity is the exponential of the imaginary unit times pi times the particle-number operator. The local product is the occupation-basis tensor product of the factor matrices.",
+      "dependencies": "The global and site parity operators use the same occupation-basis number operator construction. The explicit siteProduct construction provides a positive semidefinite, trace-one tensor product.",
+      "hypotheses": "The global state commutes with total particle-number parity. For a product state each local factor commutes with the corresponding local parity, as in the pure-product argument preceding equation 70.",
+      "nonvacuity": "Normalized identities provide global physical densities and a family of admissible local factors for a physical product. Thus neither variational carrier is empty.",
+      "quantifiers": "Global physicality applies to a density on all modes. Product physicality asks for a family of local densities indexed by every site, each obeying its own parity constraint.",
+      "scope_and_credit": "Negari and coauthors define physicality in equations 8 and 9 and explain the reduction to pure local parity eigenstates on page 11. The frozen Lean density and parity predicates implement those choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite-dimensional compactness identifies the ground-state minimum in equation 42 with the infimum used by Lean. Mixtures of local pure parity eigenstates preserve the product infimum.",
+      "clause": "energy-gap",
+      "conclusion": "Lean subtracts the physical ground energy from the optimal physical product energy. The target requires equality of that difference with the upper bound from equation 44.",
+      "definitions": "The real mean energy is the real part of the trace of the Hamiltonian times the density. For self-adjoint Hamiltonians and densities this trace is real and is the energy expectation in the paper.",
+      "dependencies": "The gap uses real traces over the occupation basis and the physicalState and physicalProduct predicates. Lean expresses the two real infima with sInf.",
+      "hypotheses": "The averaged Hamiltonian is self-adjoint in the witness. Both density domains are nonempty and their energy values are bounded in the finite-dimensional operator space.",
+      "nonvacuity": "The full density domain and the locally physical product domain each contain the normalized identity. The upstream witness has a physical ground density and all locally physical product energies equal zero.",
+      "quantifiers": "For the given averaged Hamiltonian, the first infimum ranges over all locally physical product densities and the second ranges over all globally physical densities.",
+      "scope_and_credit": "Equations 42 through 44 and the argument around equations 69 through 72 give the original ground energy, product domain and bound. The fixed Trureturing result gives the opposite extremal witness required for sharpness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strictly positive real inverse temperature suffices throughout. At finite inverse temperature the Gibbs density is positive definite, and so are its site marginals and their tensor product.",
+      "clause": "thermal-and-marginal-product",
+      "conclusion": "The Gibbs density and the product of its own one-site marginals agree with equations 77 and 78. Both density operators have unit trace and the inverse temperature is taken relative to the edge-averaged Hamiltonian.",
+      "definitions": "The normalized exponential uses negative inverse temperature times the intensive Hamiltonian. The partition function is the real trace of that exponential. The site marginal traces out every site other than the given vertex, and siteProduct multiplies the resulting factors.",
+      "dependencies": "ThermalState uses gibbsState for the normalized exponential. The oneSiteMarginal construction on lines 92 through 130 and siteProduct on lines 48 through 91 feed freeGap on lines 178 through 182.",
+      "hypotheses": "The witness Hamiltonian is self-adjoint and finite-dimensional. Its matrix exponential at the scaled argument is strictly positive, which makes its real trace strictly positive.",
+      "nonvacuity": "The occupation basis is nonempty because it contains the all-false occupation assignment. The exponential has a positive normalization and the marginal and tensor constructions preserve positivity and trace.",
+      "quantifiers": "For the chosen graph and couplings, the definition takes a positive real inverse temperature. Each vertex contributes exactly its own one-site Gibbs marginal to the product in the gap.",
+      "scope_and_credit": "Negari and coauthors give the Gibbs normalization, intensive temperature convention and marginal product in equations 75 through 78. The target uses the same marginal product as the free-energy approximation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison factor may approach one from below. The inverse temperature can depend on the witness and the factor. The obligation uses strict comparison with each smaller prefactor at finite positive inverse temperature.",
+      "clause": "free-energy-gap",
+      "conclusion": "The order of subtraction is the one in equation 79. The target asks the gap to be strictly greater than the chosen factor times the scale, thereby ruling out every smaller uniform prefactor.",
+      "definitions": "Entropy is minus the real trace of the density times its operator logarithm. Free energy subtracts entropy divided by inverse temperature from the real energy expectation. The gap subtracts Gibbs free energy from the free energy of the marginal product.",
+      "dependencies": "The operator logarithm is expressed with Mathlib continuous functional calculus. The gap uses thermalState, siteProduct, oneSiteMarginal and freeEnergy, and applies one inverse temperature to both state evaluations.",
+      "hypotheses": "The Gibbs state is the normalized exponential of the same self-adjoint averaged Hamiltonian. The product state comes from that Gibbs state by one-site partial traces followed by tensor product.",
+      "nonvacuity": "The upstream theorem provides an entropy-budget lower bound and chooses a finite inverse temperature whose deficit is strictly smaller than the available slack for every factor below one.",
+      "quantifiers": "On the same system used for the energy equality, the target takes one positive finite inverse temperature after the graph and edge couplings have been selected.",
+      "scope_and_credit": "The preprint authors give the functional and upper bound in equations 75 through 79 and pose optimality on page 26. The fixed Trureturing result settles the uniform finite-temperature comparison for these same definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75a551f74e60f6f234967c911d1ffd9927d3328fb9c3d186abd943ba9bb1e467",
+  "repository": "lean4human/L4H-20261210-213621-0CCC-FermionicHighDegreeEnergyAndFreeEnergySharpness",
+  "reviewer_operation": "site-review-3p7b4j8A6y1il45uDhic9I46N75pd8ZFCUdsZWDz4RI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question on page 26 refers to the constants in equations 44 and 79. The frozen statement and its Lean target cover the same edge-averaged quadratic systems, both physical energy domains, the same Gibbs marginal product and both sharpness requirements for every positive mode count and arbitrarily high degree. The review anchors all operative definitions and signs to the frozen manuscript and the Lean target. The other outlook directions on pages 25 and 26 have their own subject matter and locations.",
+  "source_digest": "6408e47369a155c4d923ae1c28d51b8050e0ece47a84ae92b0ae37f5e273449c",
+  "target_id": "proposition"
+}
