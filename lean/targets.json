@@ -24,6 +24,30 @@
           "value": "本题确定基态能量乘积逼近界与吉布斯态替换为单格点边缘态之乘积时的自由能界中，统一前导系数的最优值。题面要求能量差取到上界，自由能差在可依赖于系统的正逆温度下超过任意较小系数所给的界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes a site mode count of one, a cutoff of zero and every real factor below one. The degree and inverse temperature are positive, and the edge count is therefore nonzero on every witness graph.",
+        "correspondence": {
+          "conclusion": "The same witness attains the energy bound and has a free-energy gap above the smaller prefactor at some positive finite inverse temperature.",
+          "correspondence": "The occupation-basis definitions preserve the paper conventions and gap directions. The witness quantifier block and both comparisons agree with the fixed upstream claim recorded for the original question.",
+          "definitions": "The frozen manuscript restates the finite fermionic system, oriented edge average, global and local parity, energy infima, Gibbs normalization, one-site marginal product, entropy and free-energy gap.",
+          "hypotheses": "The quantifiers cover positive natural site mode counts, arbitrary real factors below one and arbitrary natural cutoffs. The finite witness is simple, regular, nonempty and has positive degree with individually norm-bounded quadratic intersite interactions.",
+          "reviewer": "site-review-3p7b4j8A6y1il45uDhic9I46N75pd8ZFCUdsZWDz4RI",
+          "scope": "The target addresses uniform optimality of the two published bounds over arbitrarily large degrees. The witness degree and the positive finite inverse temperature may depend on the prescribed inputs.",
+          "source_statement": "The first outlook paragraph on page 26 of the first arXiv version asks whether the leading constants in the energy and free-energy estimates are optimal. The estimates appear in equation 44 and equation 79."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the occupation-basis carrier, states, operators and gaps internally. The fixed Trureturing theorem is the prior solution and is available for the later proof submission.",
+        "domains": "Vertices and modes use finite types. Interactions act on the finite complex Fock space with one Boolean occupation coordinate per mode. Degrees and mode counts are natural numbers, and the comparison factor and inverse temperature are real.",
+        "evidence": {
+          "audit_sha256": "950145e9ed3ffc0f53f9983312c5efddcfee3512d70c762c45de1bc2530aa121",
+          "owner_pull_request": 2,
+          "proposal_sha256": "75a551f74e60f6f234967c911d1ffd9927d3328fb9c3d186abd943ba9bb1e467"
+        },
+        "nonvacuity": "Normalized identities make the physical density and product domains nonempty. The cited result supplies a graph and interactions for every admitted parameter tuple, attaining the energy bound and yielding the strict free-energy comparison.",
+        "preparer": "site-publication-f92d140f95f5e70b9d5287f7778d44fb8c3598f2",
+        "reviewer": "site-review-3p7b4j8A6y1il45uDhic9I46N75pd8ZFCUdsZWDz4RI",
+        "source_sha256": "6408e47369a155c4d923ae1c28d51b8050e0ece47a84ae92b0ae37f5e273449c",
+        "target_digest": "05c28b19c504d5891fba275418f482f6361e0b43759126382634ad487845891c"
+      },
       "source": {
         "authors": [
           "Amir-Reza Negari",
@@ -39,7 +63,7 @@
         "revision": "f92d140f95f5e70b9d5287f7778d44fb8c3598f2",
         "sha256": "6408e47369a155c4d923ae1c28d51b8050e0ece47a84ae92b0ae37f5e273449c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05c28b19c504d5891fba275418f482f6361e0b43759126382634ad487845891c"
     }
   }
